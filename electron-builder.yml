@@ -1,0 +1,26 @@
+appId: com.saleemsuperstore.pos
+productName: Saleem Super Store
+npmRebuild: false
+directories:
+  output: release
+  buildResources: build
+files:
+  - out/**
+  - "!**/*.map"
+  - package.json
+asarUnpack:
+  - "**/node_modules/better-sqlite3/**"
+"win":
+  icon: build/saleem-super-store.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: ${productName}-${version}-Setup.${ext}
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: Saleem Super Store
+  installerIcon: build/saleem-super-store.ico
+  uninstallerIcon: build/saleem-super-store.ico

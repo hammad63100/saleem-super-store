@@ -1,0 +1,44 @@
+{
+  "name": "saleem-super-store",
+  "version": "1.0.0",
+  "description": "Saleem Super Store - Retail Management & Point of Sale System (Electron desktop, full v1: POS, inventory, purchasing, credit, shifts, payroll, accounting, reports)",
+  "main": "./out/main/index.js",
+  "author": "DevZone",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "start": "electron-vite preview",
+    "typecheck:node": "tsc --noEmit -p tsconfig.node.json",
+    "typecheck:web": "tsc --noEmit -p tsconfig.web.json",
+    "typecheck": "npm run typecheck:node && npm run typecheck:web",
+    "smoke": "tsx scripts/smoke-test.ts",
+    "test:phase23": "tsx scripts/test-phase23.ts",
+    "test:features": "tsx scripts/test-features.ts",
+    "test:uat": "tsx scripts/uat-launch.ts",
+    "test": "npm run smoke && npm run test:phase23 && npm run test:features && npm run test:uat",
+    "package:win": "electron-vite build && electron-builder --win --x64"
+  },
+  "dependencies": {
+    "@zxing/browser": "^0.1.5",
+    "@zxing/library": "^0.21.3",
+    "better-sqlite3": "^13.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  }
+}
